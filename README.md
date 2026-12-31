@@ -1,0 +1,9 @@
+# Compact matchings from fractional matchings with atomless conditional vertex measures
+
+Yitzchak Shmalo. Paper: [main.pdf](main.pdf).
+
+Let Z be a compact family of k-point subsets of a compact metric space V and let b be a finite nonatomic measure on V. A fractional matching is a measure P on Z whose incidence measure on V is at most b. Suppose that, given almost any incident vertex, the expected counting measure of the other vertices of the random edge has no atoms. The paper shows that P is a weak limit of measures carried by compact families of pairwise disjoint edges in its support, and that each approximating measure has incidence exactly b restricted to the vertices it covers. For any finite Borel partition of the edge space one can prescribe, simultaneously in each part, any mass strictly below its positive original mass. For k = 2 this gives partial measure-preserving bijections with compact graphs inside the support of a coupling whose two conditional laws are atomless. An example with three vertices per edge shows that atomlessness of the conditional law of the whole edge is not enough.
+
+For couplings on two sides with atomless conditional laws the loss of mass disappears when the coupling expands sets: every Borel set of full measure then contains graphs of measure-preserving bijections, weakly dense at the coupling. A measure-preserving map in the set needs atomlessness of only one of the two conditional laws, so the conjecture of Gurel-Gurevich and Peled on such maps, disproved in general by Kun, holds for expanding couplings. The same holds with no expansion assumed when the coupling has a square-integrable density, and on a single space one gets measure-preserving involutions without fixed points.
+
+The source is `main.tex` and the compiled paper is `main.pdf`. The program `check.py` (Python 3, standard library, a few seconds) tests the construction of Lemma 3.2 on a finite example in exact arithmetic.

@@ -1,0 +1,1445 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,longtable,booktabs,graphicx}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title[Fractional and compact matchings]{Compact matchings from fractional matchings with atomless conditional vertex measures}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{31 December 2026}
+\subjclass[2020]{05C70, 28A33, 49Q22}
+\keywords{fractional matching, compact matching, coupling, atomless conditional measure, weak convergence, measure preserving bijection, expansion}
+\begin{document}
+\begin{abstract}
+Let $Z$ be a compact family of $k$-point subsets of a compact
+metric space $V$, and let $b$ be a finite nonatomic measure on
+$V$. A fractional matching is a measure $P$ on $Z$ whose
+incidence measure on $V$ is at most $b$. Suppose that, given
+almost any incident vertex, the expected counting measure of
+the other vertices of the random edge has no atoms. We prove
+that $P$ is a weak limit of measures carried by compact families
+of pairwise disjoint edges in its support. Each approximating
+measure has incidence exactly $b$ restricted to the vertices
+it covers. More precisely, for any finite Borel partition of
+the edge space, one can prescribe simultaneously in each part
+any nonnegative mass strictly below its positive original mass.
+The proof uses independent labels on small vertex cells and
+nested compact restrictions. An example with three vertices
+per edge shows that atomlessness of the conditional law of
+the entire edge is insufficient.
+
+For couplings on two sides with atomless conditional laws we also
+show that the loss of mass disappears if the coupling expands
+sets. Every Borel set of full measure then contains graphs of
+measure preserving bijections, and these graphs are weakly dense
+at the coupling. Hence a conjecture of Gurel-Gurevich and Peled on
+measure preserving maps, which Kun disproved, holds for expanding
+couplings. The same
+conclusions hold, with no expansion assumed, for couplings with
+square integrable density.
+\end{abstract}
+\maketitle
+\enlargethispage{3pt}
+
+\section{Introduction}\label{sec:intro}
+
+A coupling of two probability measures can be viewed as a
+fractional matching between two disjoint copies of their
+underlying spaces. A measure-preserving bijection gives a
+matching in which every vertex is used once, up to null sets.
+If the coupling is constrained to a closed relation, such a
+bijection need not exist even when both conditional
+distributions are atomless.
+
+Gurel-Gurevich and Peled \cite[Section~1.3]{GP} asked for a
+deterministic coupling satisfying a prescribed relation.
+For a map from the first space to the second, their conjectured
+sufficient condition concerned the conditional distribution
+of the first coordinate given the second. Kun
+\cite[Theorem~1.4]{Kun} constructed a conditionally atomless
+coupling which is the only coupling satisfying its relation.
+The construction uses a closed relation and a symmetric
+measure \cite[Lemma~3.1 and the proof of Theorem~1.4]{Kun}.
+
+Without a prescribed relation, couplings
+given by measure-preserving bijections are weakly dense in the
+couplings of two nonatomic probability measures. On $\mathbb R^N$
+it goes back to Gangbo and Ambrosio, as recorded in
+\cite[Theorem~1.1]{BPS}, and Beiglb\"ock, Pammer and Schrott give a
+proof on standard Borel spaces \cite[Theorem~2.6]{BPS}. A different rounding
+problem arises for measurable perfect fractional matchings
+in bipartite graphings. Bowen, Kun and Sabok
+\cite[Theorem~3.3]{BKS} obtained integral matchings and a
+convex hull approximation under structural assumptions on the
+fractional support.
+
+Kun's example shows that atomless conditional laws do not give a
+full-mass matching inside the support of a coupling. The density
+theorem above gives bijection couplings that
+converge weakly to a given coupling, but nothing keeps their
+graphs inside its support. The results of Bowen, Kun and Sabok
+need structural assumptions on the support of the fractional
+matching. Here we assume only that, given a vertex, the other
+vertices of a random edge have an atomless law, and we allow an
+arbitrarily small loss of mass. Theorem~\ref{thm:main} and
+Corollary~\ref{cor:weak} show
+that every such fractional matching is a weak limit of
+individual matchings that lie in its support and have incidence
+exactly $b$ on the vertices they cover. The argument applies to
+edges of any fixed finite size $k$. Remark~\ref{rem:singular}
+shows that the convergence cannot be setwise, and
+Example~\ref{ex:negative} shows that atomlessness of the
+conditional law of the whole edge is not enough.
+
+The key estimate is the following one from the proof of
+Lemma~\ref{lem:refine}. Independent random labels, one of $N$
+possible kinds, are placed on vertex cells of diameter at most
+$\delta$, and the edges whose vertices all carry their own
+label are reweighted with a cutoff $\tau$. The incidence
+densities $r_i$ of the surviving edges of kind $i$ then satisfy
+\[
+ \limsup_{\delta\to0}\mathbb E\sum_i\int_V|r_i-B_i|\,db
+ \le Nb(V)\sqrt{k\tau},
+\]
+where $B_i$ is the indicator of label $i$. The reason is that
+atomlessness makes the random factor attached to a vertex
+nearly constant once the cells are small.
+
+\begin{definition}\label{num:space}
+\phantomsection\label{def:space}
+Let $(V,d)$ be a compact metric space, \phantomsection\label{def:budget}let $b$ be a finite
+nonatomic Borel measure on $V$, called the budget, and fix an integer $k\ge2$.
+\phantomsection\label{def:edges}Let $Z$ be a compact family of $k$-point subsets of $V$ with
+the Hausdorff metric $d_H$. Its members are called edges.
+\phantomsection\label{def:union}For $H\subseteq Z$ put
+\[
+ W(H)=\bigcup_{z\in H}z.
+\]
+A matching is a family of pairwise disjoint edges.
+\end{definition}
+
+All measures below are finite nonnegative Borel measures.
+\phantomsection\label{def:restriction}We write $\mu|_A$ for restriction and $\operatorname{supp}\mu$
+for the closed support of a measure.
+
+\begin{definition}\label{num:incidence}
+\phantomsection\label{def:incidence}
+For a measure $Q$ on $Z$ define its incidence measure $I_Q$
+on $V\times Z$ and \phantomsection\label{def:vertex}its vertex measure $a_Q$,
+also called the incidence measure of $Q$ on $V$, by
+\begin{align}
+ I_Q(dv,dz)&=\sum_{u\in z}\delta_u(dv)\,Q(dz),
+       \label{eq:incidence}\\
+ a_Q(A)&=\int_Z |z\cap A|\,Q(dz).
+       \label{eq:vertex}
+\end{align}
+\phantomsection\label{def:unitmass}Here $\delta_u$ is unit mass at $u$, and $A$ is a Borel
+subset of $V$. The measure $Q$ is a fractional matching if
+$a_Q\le b$. \phantomsection\label{def:matching}A compact matching measure is a measure $L$ whose
+support $H$ is a compact matching and for which
+\begin{equation}\label{eq:saturation}
+ a_L=b|_{W(H)}.
+\end{equation}
+\end{definition}
+
+In particular $a_Q(V)=kQ(Z)$. The zero measure is a compact
+matching measure with empty support.
+
+\begin{definition}\label{num:diffuse}
+\phantomsection\label{def:diffuse}
+Disintegrate $I_Q$ over its first marginal,
+\[
+ I_Q(dv,dz)=a_Q(dv)K_v^Q(dz).
+\]
+For $a_Q$-almost every $v$ the probability $K_v^Q$ is
+concentrated on edges containing $v$. \phantomsection\label{def:others}Put
+\begin{equation}\label{eq:other}
+ \nu_v^Q=\int_Z
+       \sum_{u\in z\setminus\{v\}}\delta_u\,K_v^Q(dz).
+\end{equation}
+We call $Q$ diffuse if $\nu_v^Q$ is nonatomic for
+$a_Q$-almost every $v$.
+\end{definition}
+
+The conditional probabilities exist since the spaces are
+compact metric. No choice of version affects the definition.
+
+\begin{definition}\label{num:targets}
+\phantomsection\label{def:targets}
+Let $P$ be a fractional matching. For a finite Borel partition
+$E_1,\ldots,E_m$ of $Z$, \phantomsection\label{def:masses}call $t_1,\ldots,t_m$ admissible if,
+for each $j$,
+\[
+ t_j=0\quad\text{or}\quad 0<t_j<P(E_j).
+\]
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+Let $P$ be a diffuse fractional matching. For every finite
+Borel partition $E_1,\ldots,E_m$ of $Z$ and every admissible
+choice of $t_1,\ldots,t_m$, there is a compact matching
+measure $L$ with
+\begin{equation}\label{eq:targets}
+ L(E_j)=t_j\qquad(1\le j\le m).
+\end{equation}
+Its support lies in $\operatorname{supp}P$ and is contained
+in a union of compact sets $C_j\subseteq E_j$, one for each
+positive target.
+\end{theorem}
+
+\begin{corollary}\label{cor:weak}
+Every diffuse fractional matching $P$ is the weak limit of
+\phantomsection\label{def:approximants}compact matching measures $L_n$ supported in
+$\operatorname{supp}P$. If $P(Z)>0$, one can arrange
+\[
+ L_n(Z)<P(Z),\qquad
+ b(W(\operatorname{supp}L_n))\longrightarrow kP(Z).
+\]
+\end{corollary}
+
+For $k=2$ on two disjoint parts, the hypothesis on the
+conditional vertex measures says that the two conditional
+partner distributions are nonatomic. In this case the
+corollary gives partial measure-preserving bijections with
+compact graphs. We give the precise statement in
+Section~\ref{sec:examples}.
+
+For two sides, and also for one, the loss of mass can be
+removed altogether when the coupling expands sets. Let $X,Y$ be
+compact metric spaces with nonatomic probability measures
+$\mu,\lambda$, and let $\pi$ be a coupling of $\mu$ and
+$\lambda$. Following \cite{Kun} we call $\pi$ conditionally
+atomless if its two conditional distributions are nonatomic almost
+everywhere.
+
+\begin{definition}\label{num:expanding}
+\phantomsection\label{def:expanding}
+Let $\gamma:(0,\frac12]\to(0,\infty)$ be nondecreasing. We call $\pi$
+$\gamma$-expanding if
+\[
+ \lambda(D)\ge\mu(C)+\gamma(\min\{\mu(C),1-\mu(C)\})
+\]
+for all Borel sets $C\subseteq X$, $D\subseteq Y$ with
+$0<\mu(C)<1$ and $\pi(C\times(Y\setminus D))=0$, and expanding if
+it is $\gamma$-expanding for some such $\gamma$ with
+$\int_0^{1/2}\log(1/\gamma(s))\,ds<\infty$.
+\end{definition}
+
+A surplus $\gamma(s)=\kappa s^p$ with small $\kappa>0$ and any $p>0$
+will do, and so will $\gamma(s)=\exp(-s^{-q})$ with $q<1$.
+
+\begin{theorem}\label{thm:full}
+Let $\pi$ be conditionally atomless and expanding, and let
+$\Gamma\subseteq X\times Y$ be a Borel set with $\pi(\Gamma)=1$.
+Then there are measure preserving Borel bijections $\Phi_n$,
+$n\ge1$, between subsets of $X$ and $Y$ of full measure, with
+$(x,\Phi_nx)\in\Gamma$ for all $x$, such that
+$(\mathrm{id},\Phi_n)_\#\mu$ converges weakly to $\pi$.
+\end{theorem}
+
+\begin{corollary}\label{cor:square}
+The conclusion of Theorem~\ref{thm:full} also holds, with no
+assumption of expansion, if $\pi$ has a square integrable density
+with respect to $\mu\otimes\lambda$. In particular one can take
+$(x,\Phi_nx)\in\operatorname{supp}\pi$.
+\end{corollary}
+
+For a measure preserving map in place of a bijection it is enough
+that one of the two conditional distributions is nonatomic.
+
+\begin{corollary}\label{cor:map}
+Let $\pi$ be an expanding coupling of $\mu$ and $\lambda$ for which
+the conditional distribution of $x$ given $y$ is nonatomic for
+$\lambda$-almost every $y$, and let $\Gamma\subseteq X\times Y$ be a
+Borel set with $\pi(\Gamma)=1$. Then there are Borel maps
+$f_n:X\to Y$ with $(f_n)_\#\mu=\lambda$ and $(x,f_nx)\in\Gamma$ for
+$\mu$-almost every $x$, such that $(\mathrm{id},f_n)_\#\mu$
+converges weakly to $\pi$.
+\end{corollary}
+
+There is a statement on one space too. A coupling of $\mu$ with
+$\mu$ is symmetric if it is invariant under
+$(x,y)\mapsto(y,x)$.
+
+\begin{theorem}\label{thm:one}
+Let $\pi$ be a symmetric coupling of $\mu$ with $\mu$ which either
+is conditionally atomless and expanding, or has a square
+integrable density with respect to $\mu\otimes\mu$. Let
+$\Gamma\subseteq X\times X$ be a Borel set with $\pi(\Gamma)=1$.
+Then the maps $\Phi_n$ of Theorem~\ref{thm:full} can be chosen as
+involutions without fixed points.
+\end{theorem}
+
+The conjecture of Gurel-Gurevich and Peled
+\cite[Section~1.3]{GP}, quoted as \cite[Conjecture~1.3]{Kun}, says
+that if a coupling satisfying a Borel relation has nonatomic
+conditional distributions of the first coordinate given the second,
+then some measure preserving map satisfies the relation. Kun
+disproved it \cite[Theorem~1.4]{Kun}, with a coupling whose two
+conditional distributions are nonatomic. By Corollary~\ref{cor:map}
+it holds for expanding couplings, so Kun's coupling does not
+expand. The proofs, in Section~\ref{sec:full}, follow the
+augmenting path argument of Lyons and Nazarov
+\cite[Theorem~2.4 and Remark~2.6]{LN}, who treat expanding graphs
+with countable components. Here a vertex may have uncountably many
+neighbours, and the disjoint augmenting paths are obtained from
+Theorem~\ref{thm:main}, applied to the alternating walk of the
+coupling.
+
+The main step of the proof of Theorem~\ref{thm:main} is a finite
+refinement. We assign
+each vertex a label taken from a small partition of the
+edge space, or leave it inactive. An edge survives only if
+all its vertices receive its own label. The conditional
+atomlessness assumption controls the incidence fluctuations
+of the reweighted surviving edges. A small decrease of their
+weights restores the incidence bound. We then take compact
+subsets of the correctly labelled families and repeat.
+Distinct edges sharing a vertex cannot survive in the
+limiting support.
+
+\section{Incidences and conditional intersections}
+\label{sec:prelim}
+
+\begin{lemma}\label{lem:geometry}
+Suppose $Z\ne\varnothing$. \phantomsection\label{def:separation}There is a number $s>0$ such
+that distinct vertices of every edge are at distance at
+least $s$. The vertices of an edge have local continuous
+listings and a global Borel listing. The map $Q\mapsto I_Q$
+is weakly continuous. For compact $H\subseteq Z$ the set
+$W(H)$ is compact.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:listing}Fix $z=\{v_1,\ldots,v_k\}$. Take pairwise disjoint open
+balls about the $v_j$ whose closures have positive pairwise
+distances. Every sufficiently close edge has one vertex in
+each ball, since it has exactly $k$ vertices. These vertices
+vary continuously with the edge in the Hausdorff metric.
+A finite cover of $Z$ by such neighbourhoods gives a uniform
+positive separation. A Borel partition subordinate to this
+cover gives a global Borel listing.
+
+For a continuous function $f$ on $V\times Z$, the function
+\[
+ z\longmapsto\sum_{v\in z}f(v,z)
+\]
+is continuous by the local listings. This proves weak
+continuity of incidence. Finally,
+$\{(v,z)\in V\times H:v\in z\}$ is compact, and $W(H)$
+is its projection onto $V$.
+\end{proof}
+
+The fractional matchings form a weakly compact metrizable
+space. Indeed their masses are at most $b(V)/k$, and
+Lemma~\ref{lem:geometry} shows that the incidence bound is
+weakly closed.
+
+\begin{lemma}\label{lem:weights}
+Let $Q$ be diffuse and \phantomsection\label{def:weight}let $w$ be a bounded nonnegative
+Borel function on $Z$. Then $wQ$ is diffuse. Moreover,
+if $z,z'$ are independent with law $K_v^Q$, then
+\begin{equation}\label{eq:intersection}
+ (z\setminus\{v\})\cap(z'\setminus\{v\})
+       =\varnothing
+\end{equation}
+almost surely, for $a_Q$-almost every $v$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:average}Put $p(v)=\int w(z)K_v^Q(dz)$. The first marginal of
+$I_{wQ}$ is $p\,a_Q$, and on $\{p>0\}$ its conditional
+kernel is
+\[
+ K_v^{wQ}(dz)=\frac{w(z)}{p(v)}K_v^Q(dz).
+\]
+Consequently the new measure of other vertices is absolutely
+continuous with respect to $\nu_v^Q$ almost everywhere for
+the new first marginal.
+
+For the second assertion \phantomsection\label{def:diagonal}let
+$\Delta_V=\{(u,u):u\in V\}$. Independence and the definition
+of $\nu_v^Q$ give
+\begin{align*}
+ &\mathbb E\left|
+ (z\setminus\{v\})\cap(z'\setminus\{v\})\right|\\
+ &\hspace{12mm}=(\nu_v^Q\otimes\nu_v^Q)(\Delta_V)=0.
+\end{align*}
+The intersection count is nonnegative.
+\end{proof}
+
+\section{A finite refinement}\label{sec:refine}
+
+\begin{definition}\label{num:refinement}
+\phantomsection\label{def:refinement}
+For a fractional matching $Q$ put
+\[
+ A(Q)=\operatorname{supp}Q,\qquad
+ e(Q)=b(W(A(Q)))-kQ(Z).
+\]
+We call $e(Q)$ its deficit on its covered set. It is
+nonnegative by feasibility.
+\end{definition}
+
+\begin{lemma}\label{lem:refine}
+Let $Q$ be a diffuse fractional matching, and \phantomsection\label{def:partition}let
+$Z_1,\ldots,Z_N$ be a finite Borel partition of $A(Q)$.
+\phantomsection\label{def:tolerance}For every $\eta>0$ there is a diffuse fractional matching
+$Q^+$ with the following properties.
+\begin{enumerate}
+\item \phantomsection\label{def:pieces}There are compact sets $H_i\subseteq Z_i$ such that
+\[
+ A(Q^+)\subseteq\bigcup_i H_i,\qquad
+ W(H_i)\cap W(H_j)=\varnothing\quad(i\ne j).
+\]
+\item The masses satisfy
+\[
+ \sum_i|Q^+(Z_i)-Q(Z_i)|<\eta.
+\]
+\item The deficit satisfies $e(Q^+)<\eta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The zero case is immediate. Assume $Q(Z)>0$.
+
+\begin{definition}\label{num:labels}
+\phantomsection\label{def:labels}
+Write
+\[
+ Q_i=Q|_{Z_i},\qquad h_i=\frac{da_{Q_i}}{db}.
+\]
+Choose nonnegative Borel versions with $\sum_i h_i\le1$
+everywhere. \phantomsection\label{def:cutoff}Fix $0<\tau<1$ and put
+$d_i(v)=\max\{h_i(v),\tau\}$.
+
+\phantomsection\label{def:mesh}Partition $V$ into finitely many Borel cells of diameter
+at most $\delta<s$, with $s$ as in
+Lemma~\ref{lem:geometry}. Give each cell an independent
+uniform random variable on $[0,1)$. At $v$ divide that
+interval into consecutive half-open intervals of lengths
+$h_1(v),\ldots,h_N(v)$, with a final unused interval.
+The variable of the cell of $v$ selects its label. \phantomsection\label{def:active}Write
+$B_i(v)$ for the indicator of label $i$ and
+$U=\{v:\sum_i B_i(v)=1\}$ for the active set.
+\end{definition}
+
+The indicators are jointly Borel in the vertex and the
+finitely many random variables. Vertices in one edge use
+different cells.
+
+\begin{definition}\label{num:random}
+\phantomsection\label{def:random}
+Define random measures $R_i,R$ and \phantomsection\label{def:densities}their incidence densities $r_i,r$ by
+\begin{align}
+ dR_i(z)&=\prod_{v\in z}\frac{B_i(v)}{d_i(v)}\,dQ_i(z),
+          \label{eq:random}\\
+ R&=\sum_iR_i,\qquad
+ r_i=\frac{da_{R_i}}{db},\qquad r=\sum_i r_i.
+          \label{eq:densities}
+\end{align}
+\phantomsection\label{def:error}Put
+\[
+ \xi=\sum_i\int_V|r_i-B_i|\,db.
+\]
+\end{definition}
+
+All weights in \eqref{eq:random} are bounded by $\tau^{-k}$.
+The incidence densities have jointly measurable versions
+given by disintegration below.
+
+\medskip
+\noindent\emph{The expected loss.}
+Independence within each edge gives
+\[
+ \mathbb ER_i(Z)=
+ \int_{Z_i}\prod_{v\in z}\frac{h_i(v)}{d_i(v)}\,Q_i(dz).
+\]
+Every factor in the product lies between zero and one.
+Bounding one minus the product by the sum of the individual
+deficits gives
+\begin{align}
+ Q(Z)-\mathbb ER(Z)
+ &\le\sum_i\int_V
+       h_i\left(1-\frac{h_i}{d_i}\right)\,db
+       \notag\\
+ &\le N\tau b(V).
+ \label{eq:loss}
+\end{align}
+The expectation is independent of the choice of cells as
+long as $\delta<s$.
+
+\medskip
+\noindent\emph{The incidence error.}
+We take cell partitions along a sequence with mesh tending
+to zero, keeping $\tau$ and the edge partition fixed.
+\phantomsection\label{def:classkernel}Let $K_v^i=K_v^{Q_i}$.
+
+\begin{definition}\label{num:conditional}
+\phantomsection\label{def:conditional}
+On $\{h_i>0\}$ set
+\begin{equation}\label{eq:conditional}
+ T_i(v)=\frac{h_i(v)}{d_i(v)}
+ \int\prod_{u\in z\setminus\{v\}}
+       \frac{B_i(u)}{d_i(u)}\,K_v^i(dz).
+\end{equation}
+Set $T_i(v)=0$ where $h_i(v)=0$, and \phantomsection\label{def:mean}write
+$m_i(v)=\mathbb ET_i(v)$.
+\end{definition}
+
+By disintegration of \eqref{eq:random},
+\begin{equation}\label{eq:root}
+ r_i(v)=B_i(v)T_i(v)
+\end{equation}
+for $b$-almost every $v$. Indeed the factor at the incident
+vertex is $B_i(v)/d_i(v)$ and the original incidence density
+is $h_i(v)$.
+
+For $b$-almost every $v$ with $h_i(v)>0$, the variable
+$T_i(v)$ is independent of $B_i(v)$, since all remaining
+vertices of its conditional edges lie outside the cell
+containing $v$. Replacing each remaining indicator by its
+mean in \eqref{eq:conditional} gives
+\[
+ m_i(v)=\frac{h_i(v)}{d_i(v)}
+ \int\prod_{u\in z\setminus\{v\}}
+       \frac{h_i(u)}{d_i(u)}\,K_v^i(dz).
+\]
+In particular $0\le m_i\le1$, and $m_i$ is independent of
+the cell partition.
+
+We claim that
+\begin{equation}\label{eq:variance}
+ \operatorname{Var}(T_i(v))\longrightarrow0
+ \quad\text{for }b\text{-almost every }v.
+\end{equation}
+On $\{h_i=0\}$ this is immediate. Elsewhere take two
+independent conditional edges under $K_v^i$. Their remaining
+vertex sets are disjoint almost surely by
+Lemma~\ref{lem:weights}, applied to $Q_i$. For each such
+pair, the two finite sets have positive distance, so
+eventually they use disjoint sets of cells. The random
+products in \eqref{eq:conditional} then have covariance zero.
+The products are bounded by $\tau^{-(k-1)}$. Integrating the
+covariance over the conditional pair and using dominated
+convergence proves \eqref{eq:variance}.
+
+By \eqref{eq:root} and independence at the incident vertex,
+\begin{align*}
+ \mathbb E(r_i-B_i)^2
+ &=h_i\mathbb E(T_i-1)^2\\
+ &=h_i\bigl(\operatorname{Var}(T_i)+(1-m_i)^2\bigr).
+\end{align*}
+This also holds on $\{h_i=0\}$. All quantities are bounded
+at fixed $\tau$, so dominated convergence gives
+\begin{align}
+ &\lim_{\delta\to0}\mathbb E
+       \sum_i\int_V(r_i-B_i)^2\,db
+       \notag\\
+ &\quad=\sum_i\int_V h_i(1-m_i)^2\,db
+       \notag\\
+ &\quad\le\sum_i\int_V h_i(1-m_i)\,db
+       \notag\\
+ &\quad=k\bigl(Q(Z)-\mathbb ER(Z)\bigr)
+       \notag\\
+ &\quad\le kN\tau b(V).
+ \label{eq:square}
+\end{align}
+For the penultimate equality we used
+$\mathbb Er_i=h_im_i$ and $a_{R_i}(V)=kR_i(Z)$.
+Cauchy--Schwarz now yields
+\begin{equation}\label{eq:xi}
+ \limsup_{\delta\to0}\mathbb E\xi
+ \le N b(V)\sqrt{k\tau}.
+\end{equation}
+
+\medskip
+\noindent\emph{The class masses.}
+For a cell $C$, the random variable $\int_C B_i\,db$ is
+between zero and $b(C)$. Different cells use independent
+variables. Hence
+\begin{align}
+ \operatorname{Var}\left(\int_V B_i\,db\right)
+ &\le\sum_C b(C)^2\notag\\
+ &\le b(V)\max_C b(C)\longrightarrow0.
+ \label{eq:volumes}
+\end{align}
+For the last limit, otherwise a sequence of shrinking cells
+of mass bounded below would have points converging along a
+subsequence to a vertex $v$. Every ball about $v$ would then
+have mass bounded below by the same positive number, contrary
+to nonatomicity.
+
+Since $\mathbb EB_i=h_i$, it follows that
+\[
+ \mathbb E\sum_i
+ \left|\int_V(B_i-h_i)\,db\right|\longrightarrow0.
+\]
+Moreover,
+\begin{align}
+ k\sum_i|R_i(Z)-Q_i(Z)|
+ &\le \xi+
+   \sum_i\left|\int_V(B_i-h_i)\,db\right|.
+ \label{eq:classes}
+\end{align}
+Choose $\tau$ sufficiently small in \eqref{eq:xi}, and
+then the mesh sufficiently small in \eqref{eq:volumes}.
+The expected sum of $\xi$ and the class mass errors can be
+made arbitrarily small. Fix a realization for which their
+sum is correspondingly small.
+
+\medskip
+\noindent\emph{Restoring the incidence bound.}
+
+\begin{definition}\label{num:correction}
+\phantomsection\label{def:correction}
+For this realization put
+\[
+ c(v)=
+ \begin{cases}
+  \min\{1,1/r(v)\},&r(v)>0,\\
+  1,&r(v)=0,
+ \end{cases}
+ \qquad
+ w(z)=\min_{v\in z}c(v),
+\]
+and \phantomsection\label{def:corrected}define $S=wR$.
+\end{definition}
+
+The weights are Borel by Lemma~\ref{lem:geometry}. The
+inequality $w(z)\le c(v)$ whenever $v\in z$ gives
+$da_S/db\le cr\le1$. Also
+\begin{align}
+ R(Z)-S(Z)
+ &\le\int_Z\sum_{v\in z}(1-c(v))\,R(dz)
+       \notag\\
+ &=\int_V(r-1)_+\,db\le\xi,
+ \label{eq:correction}
+\end{align}
+\phantomsection\label{def:positive}where $x_+=\max\{x,0\}$. The last inequality follows from
+$\int|r-\mathbf 1_U|\,db\le\xi$.
+
+Write \phantomsection\label{def:variation}$\|\mu\|_{\rm TV}=|\mu|(V)$ for the full variation
+of a signed measure on $V$. Since $a_S\le a_R$,
+\begin{align}
+ \|a_S-b|_U\|_{\rm TV}
+ &\le \xi+k(R(Z)-S(Z))\notag\\
+ &\le(k+1)\xi.
+ \label{eq:tv}
+\end{align}
+The measure $S$ is diffuse by Lemma~\ref{lem:weights}.
+
+\medskip
+\noindent\emph{Compact restriction.}
+\phantomsection\label{def:goodedges}The Borel set
+\[
+ G_i=\{z\in Z_i:B_i(v)=1\text{ for every }v\in z\}
+\]
+carries $S|_{Z_i}$. \phantomsection\label{def:compactloss}Given $\rho>0$, choose compact
+$H_i\subseteq G_i$ such that restriction of $S$ to
+$H=\bigcup_iH_i$ loses mass less than $\rho$. Put $Q^+=S|_H$.
+Different $H_i$ have disjoint vertex unions, as a vertex
+receives only one label. The support of $Q^+$ lies in $H$,
+and $W(A(Q^+))\subseteq U$.
+
+The sum of the class mass errors of $Q^+$ is at most
+\[
+ \sum_i|R_i(Z)-Q_i(Z)|+\xi+\rho
+\]
+by \eqref{eq:correction}. Since $a_S$ is concentrated on
+$U$, \eqref{eq:tv} gives
+\begin{align*}
+ 0\le e(Q^+)
+ &\le b(U)-kS(Z)+k\rho\\
+ &\le(k+1)\xi+k\rho.
+\end{align*}
+Choosing the preceding errors and then $\rho$ sufficiently
+small proves the lemma.
+\end{proof}
+
+\section{The compact limit}\label{sec:limit}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If all targets are zero, take $L=0$. Otherwise retain only
+the indices with $t_j>0$, \phantomsection\label{def:indices}denoting their set by $J$.
+\phantomsection\label{def:cores}Regularity and $t_j<P(E_j)$ give pairwise disjoint compact
+sets
+\[
+ C_j\subseteq E_j\cap\operatorname{supp}P,\qquad
+ P(C_j)>t_j\quad(j\in J).
+\]
+\phantomsection\label{def:initial}Put $C=\bigcup_{j\in J}C_j$ and $Q_0=P|_C$.
+
+\begin{definition}\label{num:iteration}
+\phantomsection\label{def:iteration}
+In the construction below, $Q_n$ is the fractional matching
+after step $n$, $A_n=A(Q_n)$ is its support, and
+\phantomsection\label{def:covered}$W_n=W(A_n)$ is its covered set. \phantomsection\label{def:classmass}Write
+$q_{n,j}=Q_n(C_j)$ for its mass in the $j$th compact set.
+\end{definition}
+
+We construct diffuse fractional matchings $Q_n$ for $n\ge1$
+such that
+\begin{align}
+ A_n&\subseteq A_{n-1},\label{eq:nested}\\
+ t_j<q_{n,j}&<t_j+2^{-n}\quad(j\in J),\label{eq:massstep}\\
+ e(Q_n)&<2^{-n}.\label{eq:deficitstep}
+\end{align}
+In addition, $A_n$ will be contained in a finite union of
+compact edge families of diameter less than $2^{-n}$ whose
+vertex unions are pairwise disjoint.
+
+Suppose $Q_{n-1}$ is given. \phantomsection\label{def:intermediate}Choose numbers $u_j$ with
+\[
+ t_j<u_j<\min\{q_{n-1,j},t_j+2^{-n}\}.
+\]
+They exist by the initial choice of $C_j$ or by the previous
+step. \phantomsection\label{def:scaled}Define
+\[
+ \widehat Q=\sum_{j\in J}
+       \frac{u_j}{q_{n-1,j}}\,Q_{n-1}|_{C_j}.
+\]
+It is diffuse and feasible, and its mass in $C_j$ equals
+$u_j$.
+
+Partition $A(\widehat Q)$ into finitely many Borel sets of
+diameter less than $2^{-n}$, each contained in one $C_j$.
+Apply Lemma~\ref{lem:refine} with a positive $\eta$ less
+than $2^{-n}$ and less than every number
+\[
+ u_j-t_j,\qquad t_j+2^{-n}-u_j\qquad(j\in J).
+\]
+The resulting measure $Q_n$ satisfies
+\eqref{eq:nested}--\eqref{eq:deficitstep}. Its compact
+families have the required diameter and separation of vertex
+unions. This completes the construction.
+
+By weak compactness take a subsequence of $Q_n$ converging
+weakly to a fractional matching $L$. For every fixed $n$,
+all later measures are carried by the closed set $A_n$.
+Consequently
+\begin{equation}\label{eq:supportlimit}
+ \operatorname{supp}L\subseteq\bigcap_{n\ge1}A_n.
+\end{equation}
+If two edges in $\operatorname{supp}L$ share a vertex, they
+must lie in the same compact family at every step. Their
+Hausdorff distance is then less than $2^{-n}$ for every $n$,
+so the edges coincide. Thus $\operatorname{supp}L$ is a
+compact matching.
+
+All measures are carried by $C$, and each $C_j$ is both
+open and closed relative to $C$. Its indicator is continuous
+on $C$. Weak convergence on this compact subspace and
+\eqref{eq:massstep} give $L(C_j)=t_j$ for every $j\in J$.
+The other classes have zero mass. This proves
+\eqref{eq:targets}.
+
+\phantomsection\label{def:limitunion}Let $W=W(\operatorname{supp}L)$. By \eqref{eq:supportlimit}
+we have $W\subseteq W_n$ for every $n$. By
+\eqref{eq:deficitstep} and convergence of total masses along
+the chosen subsequence,
+\[
+ b(W)\le kL(Z).
+\]
+The opposite inequality follows from $a_L\le b$ and
+$a_L(W)=kL(Z)$. The nonnegative measure $b|_W-a_L$ has
+total mass zero, which proves \eqref{eq:saturation}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:weak}]
+The zero case is immediate. For $n\ge2$, partition $Z$ into
+finitely many Borel sets $E_j$ of diameter less than $1/n$.
+Apply Theorem~\ref{thm:main} with
+\[
+ t_j=(1-1/n)P(E_j).
+\]
+The resulting $L_n$ has total mass $(1-1/n)P(Z)$.
+
+\phantomsection\label{def:modulus}For $f\in C(Z)$ write
+\[
+ \omega_f(a)=\sup_{d_H(z,z')\le a}|f(z)-f(z')|.
+\]
+Comparing both integrals with the sums obtained by taking
+one representative of each nonempty part gives
+\begin{align*}
+ \left|\int f\,dL_n-\int f\,dP\right|
+ &\le 2P(Z)\omega_f(1/n)\\
+ &\quad+n^{-1}P(Z)\|f\|_\infty.
+\end{align*}
+The right side tends to zero. Finally
+\eqref{eq:saturation} gives the asserted convergence of
+covered masses.
+\end{proof}
+
+\begin{remark}\label{rem:borel}
+The finite partition statement also gives approximation on
+any fixed finite collection of bounded Borel functions.
+Approximate each function uniformly by a simple function and
+use the common refinement of the resulting partitions. The
+loss of mass can be made arbitrarily small at the same time.
+\end{remark}
+
+\section{Couplings and examples}\label{sec:examples}
+
+\begin{corollary}\label{cor:coupling}
+\phantomsection\label{def:spaces}Let $X,Y$ be compact metric spaces with nonatomic probability
+measures $\mu,\lambda$. \phantomsection\label{def:coupling}Let $\pi$ be a coupling of these
+measures whose two conditional distributions are nonatomic
+almost everywhere. \phantomsection\label{def:maps}There are compact sets $D_n\subseteq X$,
+$F_n\subseteq Y$ and homeomorphisms $T_n:D_n\to F_n$ such
+that
+\begin{align*}
+ (T_n)_\#(\mu|_{D_n})&=\lambda|_{F_n},\\
+ \operatorname{graph}(T_n)&\subseteq\operatorname{supp}\pi,\\
+ \mu(D_n)&=\lambda(F_n)\longrightarrow1,
+\end{align*}
+and the measures $(\operatorname{id},T_n)_\#(\mu|_{D_n})$
+converge weakly to $\pi$.
+\end{corollary}
+
+\begin{proof}
+Use the disjoint union of $X$ and $Y$ as $V$, with budget
+$\mu+\lambda$. The map taking $(x,y)$ to its two-point edge
+in the disjoint union is a homeomorphism onto the family of
+transversal edges. The conditional distributions in both
+parts are nonatomic by hypothesis. Hence the image of $\pi$
+is a diffuse fractional matching. Apply
+Corollary~\ref{cor:weak}.
+
+Both projections of a compact matching of transversal edges
+are continuous bijections onto compact subsets of their
+respective spaces. Their inverses are continuous. Composing
+one inverse with the other projection gives the required
+homeomorphism. Equation~\eqref{eq:saturation} supplies its
+two restricted marginals.
+\end{proof}
+
+Kun's example \cite[Theorem~1.4]{Kun} explains the loss in
+this corollary. In his inverse-limit construction the vertex
+space is a closed subspace of a countable product of finite
+discrete spaces. The edge relation is closed and the edge
+measure is symmetric. Its conditional distributions are
+atomless in both directions. A full-mass matching on its
+support would give a deterministic coupling on the relation,
+contrary to uniqueness of the given nondeterministic coupling.
+
+\begin{example}[A product coupling]\label{ex:product}
+\phantomsection\label{def:productspace}Let $X=\{0,1\}^{\mathbb N}$ with fair product measure $\mu$,
+and use two disjoint copies of $X$. \phantomsection\label{def:swap}For $n\ge1$ define $T_n$
+by interchanging the first $n$ coordinates of a sequence
+with the next $n$, leaving the tail unchanged.
+This is a measure-preserving homeomorphism. For $r\le n$,
+each prescribed pair of initial words of length $r$ in
+$x$ and $T_nx$ has probability $2^{-2r}$. Thus the graph
+measures converge weakly to $\mu\otimes\mu$, as the cylinder
+functions are uniformly dense in the continuous functions.
+
+To approximate $(\mu\otimes\mu)/2$, restrict the graph to
+the clopen set where coordinate $2n+1$ is zero. It is
+invariant under $T_n$, and the corresponding pair of
+initial words now has mass $2^{-2r-1}$. The incidence on
+each part is the restriction of $\mu$ to the covered set.
+\end{example}
+
+\begin{example}[Atomless edge laws with an atomic partner]
+\label{ex:negative}
+\phantomsection\label{def:binaryspace}Let $X=\{0,1\}^{\mathbb N}$ with fair product measure $\mu$,
+and \phantomsection\label{def:even}let
+\[
+ p(x)=(x_2,x_4,x_6,\ldots).
+\]
+\phantomsection\label{def:copies}Take three disjoint copies $A,B,C$ of $X$, with budget
+equal to the sum of their copies of $\mu$. For independent
+$x,y$ of law $\mu$ \phantomsection\label{def:triple}take the edge
+\[
+ z(x,y)=\{A(x),B(y),C(p(x))\}.
+\]
+The image of $X\times X$ is compact. The edge law $P$ has
+$a_P=b$, since $p$ preserves $\mu$.
+
+The conditional law of the whole edge is nonatomic at almost
+every vertex. At $A(x)$ the parameter $y$ remains uniform.
+At $B(y)$ the parameter $x$ remains uniform. At $C(c)$
+the odd coordinates of $x$ and the parameter $y$ remain
+random. But the measure of other vertices at $A(x)$ has
+an atom at $C(p(x))$.
+
+\phantomsection\label{def:projection}Suppose a compact matching covers the $A$-vertices indexed
+by $E\subseteq X$. Then $E$ is compact and $p|_E$ is
+injective. Identify $X$ with the product of its even and
+odd coordinate spaces. Every section of $E$ over the even
+coordinates contains at most one point of the odd coordinate
+space. Fubini's theorem gives $\mu(E)=0$.
+For any measure $L$ on this matching satisfying
+\eqref{eq:saturation} we therefore have
+\[
+ L(Z)=a_L(A(X))=\mu(E)=0.
+\]
+Thus the conclusion fails if only the conditional law of
+the whole edge is required to be nonatomic.
+\end{example}
+
+\begin{remark}\label{rem:singular}
+Let $P$ be diffuse and let $H$ be any compact matching.
+For $a_P$-almost every $v$, the kernel $K_v^P$ has no atoms,
+since an atom at an incident edge would give an atom in
+\eqref{eq:other}. At most one edge of $H$ contains $v$.
+Consequently
+\[
+ kP(H)=\int_V K_v^P(H)\,a_P(dv)=0.
+\]
+If $P$ is nonzero, the compact matching measures in
+Corollary~\ref{cor:weak} cannot converge setwise to $P$.
+Indeed, the countable union of their supports has $P$-measure
+zero and carries every member of the sequence.
+\end{remark}
+
+\section{Full matchings under expansion}\label{sec:full}
+
+We prove Theorem~\ref{thm:full}, Corollary~\ref{cor:square} and
+Theorem~\ref{thm:one}. The scheme of augmenting paths, applied in
+stages, is that of Lyons and Nazarov. The disjoint paths are
+supplied by Theorem~\ref{thm:main}.
+
+\subsection*{Walks and saturation}
+
+\phantomsection\label{def:partial}Let $\pi$ be a conditionally
+atomless coupling of $\mu$ and $\lambda$, with conditional laws
+$\pi_x$ on $Y$ and $\pi^y$ on $X$, and let $\Gamma$ be a Borel set
+with $\pi(\Gamma)=1$. A partial matching is a measure preserving
+Borel bijection $\varphi:A\to B$ between Borel sets $A\subseteq X$
+and $B\subseteq Y$ with $(x,\varphi x)\in\Gamma$ for $x\in A$.
+For Theorem~\ref{thm:one} we have $X=Y$ and $\mu=\lambda$, and
+$\varphi$ is in addition an involution without fixed points, so
+$B=A$. Partial matchings which agree off null sets are
+identified. \phantomsection\label{def:defect}The defect of
+$\varphi$ is $\varepsilon=1-\mu(A)$.
+
+\phantomsection\label{def:walk}The alternating walk of $\varphi$
+starts from $\mu$ restricted to $X\setminus A$. At a point $x$ it
+draws $y$ with law $\pi_x$. It stops if $y\notin B$, and otherwise
+moves to $\varphi^{-1}y$. Let $\alpha_j$ be the measure describing
+the position after $j$ moves and $\beta_{j+1}=\int\pi_x\,
+\alpha_j(dx)$, so that $\alpha_0=\mu|_{X\setminus A}$ and
+$\alpha_{j+1}=(\varphi^{-1})_\#(\beta_{j+1}|_B)$. Induction gives
+$\alpha_j\le\mu$ and $\beta_{j+1}\le\lambda$.
+\phantomsection\label{def:paths}For $\ell\ge0$ let $\Pi_\ell$ be
+the measure of the walks $(x_0,x_1,\ldots,x_\ell,y)$ which make
+$\ell$ moves and then stop at $y$. Its total mass is
+$\beta_{\ell+1}(Y\setminus B)$, and $\Pi_\ell$ almost surely
+\[
+ (x_{i-1},\varphi x_i)\in\Gamma\quad(1\le i\le\ell),
+ \qquad(x_\ell,y)\in\Gamma .
+\]
+\phantomsection\label{def:saturated}We call $\varphi$
+$N$-saturated if $\Pi_\ell=0$ for $0\le\ell\le N$.
+
+\begin{lemma}\label{lem:augment}
+\phantomsection\label{def:data}If $\Pi_\ell\ne0$, there are a Borel set $O\subseteq X\setminus A$
+with $\mu(O)>0$ and measure preserving Borel injections
+$\psi_i:O\to A$ $(1\le i\le\ell)$, $\psi:O\to Y\setminus B$, such
+that for $u\in O$
+\[
+ (u,\varphi\psi_1u),\quad(\psi_iu,\varphi\psi_{i+1}u)
+ \ (1\le i<\ell),\quad(\psi_\ell u,\psi u)
+\]
+belong to $\Gamma$, the sets $\psi_iO$ being pairwise disjoint.
+For $\ell=0$ the only pair is $(u,\psi u)$. In the case of one
+space the sets $O$, $\psi_iO$, $\varphi\psi_iO$, $\psi O$ are
+pairwise disjoint.
+\end{lemma}
+
+\begin{proof}
+Write $z=(z_0,\ldots,z_{\ell+1})$ for a walk. We first check that
+$\Pi_\ell(z_j=g(z_i))=0$ for $i\ne j$ and Borel maps $g$, which
+says that the conditional law of $z_j$ given $z_i$ has no atoms.
+For $j>i$, the point $z_j$ is drawn, given the earlier ones, from
+an atomless law: $\pi_{z_{j-1}}$ or its image under
+$\varphi^{-1}$. For $j<i$, note that
+$\mu(dx)\,\pi_x(dy)=\lambda(dy)\,\pi^y(dx)$. So $\Pi_\ell$,
+restricted to the coordinates $j,\ldots,i$, is bounded by the
+measure obtained by starting at $z_i$ with law $\mu$ or $\lambda$
+and drawing backwards, each earlier point from a conditional law
+$\pi^y$, where $y=z_{\ell+1}$ or $y=\varphi z_m$. These laws have
+no atoms.
+
+In particular the points of a walk are almost surely distinct. In
+the case of one space the $2\ell+2$ points $z_0$, $z_i$,
+$\varphi z_i$ $(1\le i\le\ell)$, $z_{\ell+1}$ are distinct almost
+surely, since $\varphi$ is an involution without fixed points.
+Hence there are pairwise disjoint closed balls, one for each of
+these points, and a compact set $C$ of walks of positive
+$\Pi_\ell$-measure whose points lie in the respective balls,
+satisfy the relations defining $A$, $B$ and $\Gamma$ above, and
+lie in $X\setminus A$, $A$ and $Y\setminus B$ as they should. Let
+$K_i$ be the projection of $C$ to the coordinate $i$, let $V$ be
+the disjoint union of $K_0,\ldots,K_{\ell+1}$, and let the budget
+be $\mu$ on $K_0,\ldots,K_\ell$ and $\lambda$ on $K_{\ell+1}$. The
+sets $\{z_0,\ldots,z_{\ell+1}\}$ with $z\in C$ form a compact
+family of $(\ell+2)$-point sets, and $P=\Pi_\ell|_C$ is a
+fractional matching on it, since $\alpha_i\le\mu$ and
+$\beta_{\ell+1}\le\lambda$. It is diffuse by the first paragraph.
+
+By Theorem~\ref{thm:main} there is a compact matching measure $L$
+of mass $P(C)/2$ supported on a compact matching in this family.
+Let $O$ be the set of first points of its edges, and let
+$\psi_iu$ and $\psi u$ be the other points of the edge through
+$u$. By \eqref{eq:saturation} these maps carry $\mu|_O$ to the
+restrictions of the budget to their images.
+\end{proof}
+
+With such data we enlarge $\varphi$: match $u$ with
+$\varphi\psi_1u$, then $\psi_iu$ with $\varphi\psi_{i+1}u$, and
+$\psi_\ell u$ with $\psi u$, for all $u\in O$, and keep the other
+pairs. If $\ell=0$, match $u$ with $\psi u$. This is again a
+partial matching. Its defect is $\varepsilon-\mu(O)$, or
+$\varepsilon-2\mu(O)$ in the case of one space, and the points of
+$X$ which get a new partner form a set of measure $(\ell+1)\mu(O)$,
+or $(2\ell+2)\mu(O)$.
+
+\begin{lemma}\label{lem:saturate}
+Let $\varphi$ be a partial matching with defect $\varepsilon$, and
+let $N\ge0$. There is an $N$-saturated partial matching
+$\tilde\varphi$, with defect $\tilde\varepsilon\le\varepsilon$ and
+domain containing $A$ up to a null set, which differs from
+$\varphi$ on a set of measure at most
+$(N+1)(\varepsilon-\tilde\varepsilon)$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:sup}For a partial matching $\chi$ let
+$\bar\mu(\chi)$ be the supremum of $\mu(O)$ over the data of
+Lemma~\ref{lem:augment} for $\chi$ with $\ell\le N$, and $0$ if
+there are none. Put $\varphi_0=\varphi$. If $\bar\mu(\varphi_n)>0$, let
+$\varphi_{n+1}$ be an enlargement of $\varphi_n$ with a set $O_n$
+of measure at least $\bar\mu(\varphi_n)/2$, and otherwise let
+$\varphi_{n+1}=\varphi_n$ and $O_n=\varnothing$. The domains $A_n$
+and images $B_n$ increase, and $\sum\mu(O_n)\le\varepsilon$. By the
+Borel--Cantelli lemma, $\varphi_nx$ is eventually constant for
+almost every $x\in\tilde A=\bigcup A_n$. The limit
+$\tilde\varphi$ is injective off a null set, and by dominated
+convergence $\mu(\tilde\varphi^{-1}S)=\lambda(S\cap\tilde B)$ for
+Borel $S$, where $\tilde B=\bigcup B_n$. So it is a partial
+matching from $\tilde A$ onto $\tilde B$ up to null sets, and in
+the case of one space it is an involution without fixed points,
+because every $\varphi_n$ is one. It differs from $\varphi$ on a
+set of measure at most $(N+1)(\varepsilon-\tilde\varepsilon)$.
+
+Suppose $\Pi_\ell\ne0$ for $\tilde\varphi$ and some $\ell\le N$,
+and let $O,\psi_i,\psi$ be the data of Lemma~\ref{lem:augment}.
+Let $M_n$ be the set of $x\in\tilde A$ at which $\varphi_n$ is not
+defined or differs from $\tilde\varphi$. Then $\mu(M_n)\to0$.
+Remove from $O$ the points $u$ with $\psi_iu\in M_n$ for some $i$.
+What remains is admissible for $\varphi_n$, so
+$\bar\mu(\varphi_n)\ge\mu(O)-\ell\mu(M_n)$. But
+$\bar\mu(\varphi_n)\le2\mu(O_n)\to0$, a contradiction.
+\end{proof}
+
+\subsection*{The length of augmenting paths}
+
+\phantomsection\label{def:length}Let $\gamma$ be as in
+Definition~\ref{num:expanding}, with $\log(1/\gamma)$ integrable, and
+for $\varepsilon>0$ put
+\[
+ \Lambda(\varepsilon)=2\log_2\frac1\varepsilon
+ +4\int_0^{1/2}\frac{ds}{\max\{\varepsilon,\gamma(s)\}} .
+\]
+It decreases with $\varepsilon$. Let
+$\theta_N=\sup\{\varepsilon\in(0,1]:\Lambda(\varepsilon)\ge N+1\}$,
+with $\sup\varnothing=0$. These numbers decrease, and
+\begin{equation}\label{eq:summable}
+ \sum_{N\ge0}\theta_N\le\int_0^1\Lambda(\varepsilon)\,d\varepsilon
+ <\infty ,
+\end{equation}
+since $\int_0^1d\varepsilon/\max\{\varepsilon,\gamma\}=1+\log(1/\gamma)$ for
+$0<\gamma\le1$. We have $\gamma\le1$ whenever some coupling is
+$\gamma$-expanding, as one sees by taking $D=Y$.
+
+\begin{lemma}\label{lem:defect}
+If $\pi$ is $\gamma$-expanding and $\varphi$ is $N$-saturated, then
+$\varepsilon\le\theta_N$.
+\end{lemma}
+
+\begin{proof}
+We may assume $\varepsilon>0$. \phantomsection\label{def:layers}For
+$j\ge0$ let $X_j$ be the set where
+$\alpha_0+\cdots+\alpha_j$ has a positive density with respect to
+$\mu$, and $Y_{j+1}$ the set where
+$\beta_1+\cdots+\beta_{j+1}$ has a positive density with respect
+to $\lambda$. Then $\pi_x(Y\setminus Y_{j+1})=0$ for almost every
+$x\in X_j$, so $\pi(X_j\times(Y\setminus Y_{j+1}))=0$. For
+$j\le N$ saturation gives $\beta_i(Y\setminus B)=0$ for
+$i\le j+1$, hence $Y_{j+1}\subseteq B$ up to a null set and
+$X_{j+1}=(X\setminus A)\cup\varphi^{-1}Y_{j+1}$. With
+$s_j=\mu(X_j)$ this gives
+$s_{j+1}=\varepsilon+\lambda(Y_{j+1})\le1$, and expansion gives
+\[
+ s_{j+1}\ge s_j+\varepsilon+\gamma(\min\{s_j,1-s_j\})
+ \qquad(0\le j\le N),
+\]
+with $s_0=\varepsilon$. Here $0<s_j<1$, so that expansion applies:
+$s_j=1$ would force $\lambda(Y_{j+1})=1$ and $s_{j+1}>1$.
+
+We count these $N+1$ steps. Let $t=2^m\varepsilon\le1/2$, $m\ge0$.
+The values $s_j\in[t,2t)$ with $s_j\le1/2$ are separated by at
+least $\max\{\varepsilon,\gamma(t)\}$, so there are at most
+$1+t/\max\{\varepsilon,\gamma(t)\}$ of them. When $s_j>1/2$, the
+numbers $\bar s_j=1-s_j$ satisfy
+$\bar s_{j+1}\le \bar s_j-\varepsilon-\gamma(\bar s_j)$, so $\bar s_j\ge\varepsilon$, and
+the same bound holds for the number of $\bar s_j\in[t,2t)$ below $1/2$.
+Since $\gamma$ does not decrease,
+\[
+ \frac{t}{\max\{\varepsilon,\gamma(t)\}}
+ \le2\int_{t/2}^{t}\frac{ds}{\max\{\varepsilon,\gamma(s)\}} .
+\]
+Summing over $m$ gives $N+1\le\Lambda(\varepsilon)$.
+\end{proof}
+
+\subsection*{Proofs of the statements}
+
+\begin{proof}[Proof of Theorem~\ref{thm:full}]
+\phantomsection\label{def:stages}Let $\chi$ be a partial matching
+with defect $\varepsilon$. Let $\varphi^{(0)}$ be given by
+Lemma~\ref{lem:saturate} with $N=1$ applied to $\chi$, and for
+$j\ge1$ let $\varphi^{(j)}$ be given by the lemma with $N=2^j$
+applied to $\varphi^{(j-1)}$. By Lemma~\ref{lem:defect} the defect
+of $\varphi^{(j)}$ is at most $\min\{\varepsilon,\theta_{2^j}\}$.
+So $\varphi^{(0)}$ differs from $\chi$ on a set of measure at most
+$2\varepsilon$, and $\varphi^{(j)}$ from $\varphi^{(j-1)}$ on a set
+of measure at most
+$(2^j+1)\min\{\varepsilon,\theta_{2^{j-1}}\}$. By
+\eqref{eq:summable} and since $\theta_N$ decreases,
+$\sum_j2^j\theta_{2^{j-1}}<\infty$. Hence
+$\varphi^{(j)}x$ is eventually constant for almost every $x$, the
+domains increase to a set of full measure, and the limit $\Phi$ is
+a measure preserving bijection off null sets, as in the proof of
+Lemma~\ref{lem:saturate}. Also $(x,\Phi x)\in\Gamma$, and $\Phi$
+differs from $\chi$, or is new, on a set of measure at most
+\[
+ 2\varepsilon+\sum_{j\ge1}(2^j+1)
+ \min\{\varepsilon,\theta_{2^{j-1}}\},
+\]
+which tends to $0$ with $\varepsilon$.
+
+It remains to choose $\chi$. Take compact sets
+$C_n\subseteq\Gamma$ with $\pi(C_n)\to1$. Each $\pi|_{C_n}$ is a
+diffuse fractional matching on two sides, so by
+Corollary~\ref{cor:weak} there are partial matchings $\chi_n$ with
+compact graphs in $C_n$, with defects tending to $0$, and with
+$(\mathrm{id},\chi_n)_\#(\mu|_{\operatorname{dom}\chi_n})\to\pi$
+weakly. The bijections $\Phi_n$ obtained from $\chi=\chi_n$ then
+satisfy $(\mathrm{id},\Phi_n)_\#\mu\to\pi$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:map}]
+Let $\pi'$ be the law of $(x,(y,u))$, where $(x,y)$ has law $\pi$
+and $u$ is uniform on $[0,1]$ and independent of it. It couples $\mu$
+with the product $\lambda'$ of $\lambda$ and Lebesgue measure on
+$[0,1]$. Given $x$, the pair $(y,u)$ has a nonatomic law because $u$
+has one, and given $(y,u)$, the point $x$ has the law it has given
+$y$. So $\pi'$ is conditionally atomless. It expands as much as $\pi$
+does: if $\pi'(C\times((Y\times[0,1])\setminus D'))=0$ and $D$ is the
+set of $y$ for which $\{u:(y,u)\in D'\}$ has full measure, then
+$\pi(C\times(Y\setminus D))=0$ and $\lambda'(D')\ge\lambda(D)$.
+Theorem~\ref{thm:full}, applied to $\pi'$ and the set of $(x,(y,u))$
+with $(x,y)\in\Gamma$, gives bijections $\Phi_n$, and we let $f_nx$
+be the first coordinate of $\Phi_nx$, extended to the remaining null
+set by any Borel map.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:square}]
+\phantomsection\label{def:invariant}Let
+$f\in L^2(\mu\otimes\lambda)$ be the density; then $\pi$ is
+conditionally atomless. Call $(C,D)$ invariant if
+$\pi(C\times(Y\setminus D))=\pi((X\setminus C)\times D)=0$. Then
+$\mu(C)=\pi(C\times D)=\lambda(D)$. The sets $C$ occurring here
+form a $\sigma$-algebra modulo null sets. If $(C_i,D_i)$ are
+invariant, of positive measure, with the $C_i$ disjoint, then the
+$D_i$ are disjoint up to null sets and
+\[
+ \int f^2\,d(\mu\otimes\lambda)\ge
+ \sum_i\frac{\pi(C_i\times D_i)^2}{\mu(C_i)\lambda(D_i)}
+ =\#\{i\}.
+\]
+Hence this $\sigma$-algebra has finitely many atoms $C_i$, and
+the corresponding $D_i$ cover $Y$. The normalised restriction
+$\pi_i$ of $\pi$ to $C_i\times D_i$ has a square integrable
+density, and it has no invariant pair of measure strictly between
+$0$ and $1$.
+
+\phantomsection\label{def:operator}Fix $i$, write $\mu,\lambda,f$
+for the normalised measures and density, and let
+$\mathsf Mg(x)=\int f(x,y)g(y)\,\lambda(dy)$. It is a
+Hilbert--Schmidt operator from $L^2(\lambda)$ to $L^2(\mu)$ of
+norm $1$. \phantomsection\label{def:gap}Let $\sigma$ be the
+supremum of $\|\mathsf Mg\|_2$ over real $g$ with $\|g\|_2=1$ and
+$\int g\,d\lambda=0$. By compactness it is attained. Suppose
+$\sigma=1$, attained at $g$. Then
+\[
+ \int|g(y)-\mathsf Mg(x)|^2\,\pi_i(dx,dy)
+ =\|g\|_2^2-\|\mathsf Mg\|_2^2=0.
+\]
+So $g(y)=\mathsf Mg(x)$ almost surely, and
+$(\{\mathsf Mg>c\},\{g>c\})$ is invariant for every real $c$.
+Hence $\mathsf Mg$ is constant, so $g$ is constant, so $g=0$, which
+is impossible. Thus $\sigma<1$. Now let
+$\pi_i(C\times(Y\setminus D))=0$, $a=\mu(C)$ and $d=\lambda(D)$.
+Then $\mathsf M1_D=1$ on $C$, and $\mathsf M(1_D-d)$ has mean
+zero, so
+\[
+ a=\int_C\mathsf M1_D\,d\mu
+ \le ad+\sigma\sqrt{a(1-a)d(1-d)}.
+\]
+Solving this inequality gives $d\ge a+(1-\sigma^2)a(1-a)$, also
+in the trivial cases $a=0$ and $d=1$. Hence $\pi_i$ is
+$\gamma$-expanding with $\gamma(s)=(1-\sigma^2)s/2$.
+
+Now replace $\Gamma$ by its part in $\bigcup C_i\times D_i$. Let
+$\varphi$ be an $N$-saturated partial matching for $\pi$. It takes
+$A\cap C_i$ onto $B\cap D_i$, its walks from $C_i$ stay in $C_i$,
+and so Lemma~\ref{lem:defect} applies on $C_i\times D_i$. The
+defect of $\varphi$ is therefore at most
+$\sum_i\mu(C_i)\theta^{(i)}_N$, where $\theta^{(i)}_N$ belongs to
+$\pi_i$. These bounds decrease and are summable in $N$. The proof
+of Theorem~\ref{thm:full} uses the expansion of $\pi$ only through
+such a bound, so it applies.
+\end{proof}
+
+\begin{remark}\label{rem:cantor}
+The computation which closes the last proof uses only
+$\sigma<1$, so every conditionally atomless coupling with
+$\sigma<1$ is expanding, with or without a density. For instance
+let $\pi$ be the law of $(x,x+\xi\bmod1)$, where $x$ is uniform on
+the circle and $\xi$ is independent of $x$ with the middle-third
+Cantor law. This coupling is singular. The operator $\mathsf M$
+multiplies the $n$th Fourier mode by a number of modulus
+$\prod_{m\ge1}|\cos(2\pi n/3^m)|$, which is at most $\frac12$ for
+$n\ne0$, because one factor equals $\frac12$ in modulus. So
+$\sigma\le\frac12$ and Theorem~\ref{thm:full} applies.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+Replace $\Gamma$ by the set of $(x,y)$ off the diagonal with
+$(x,y),(y,x)\in\Gamma$, which still has full measure.
+Lemmas~\ref{lem:augment}--\ref{lem:defect} cover this case. If the
+density is square integrable, the last paragraph of the proof of
+Corollary~\ref{cor:square} applies too, with $\Gamma$ made symmetric
+again after it is cut down.
+Hence the first part of the proof of Theorem~\ref{thm:full} turns
+a partial involution $\chi$ of small defect into an involution
+$\Phi$ of full domain close to it.
+
+For $\chi$ take compact symmetric sets $C_n\subseteq\Gamma$ with
+$\pi(C_n)\to1$. Half the image of $\pi|_{C_n}$ under
+$(x,y)\mapsto\{x,y\}$ is a diffuse fractional matching of two-point
+edges in $X$ with budget $\mu$. A compact matching measure for it
+is an involution $\chi$ of the set of vertices it covers, and it
+preserves $\mu$ by \eqref{eq:saturation}. By
+Corollary~\ref{cor:weak} these can be chosen with defects tending
+to $0$ and with graph measures converging weakly to $\pi$.
+\end{proof}
+
+\section*{Open problems}
+
+Let $\mu$ and $\lambda$ be nonatomic probability measures on compact
+metric spaces and $\pi$ a coupling of them.
+
+\begin{enumerate}
+\item Let $\pi$ be absolutely continuous with respect to
+$\mu\otimes\lambda$, with no further hypothesis. Is there a measure
+preserving bijection $\Phi$, defined off null sets, with
+$(x,\Phi x)\in\operatorname{supp}\pi$ for $\mu$-almost every $x$?
+Lemma~\ref{lem:defect} needs a surplus $\gamma$ for sets of every size,
+and a general density need not have a useful one: the parts of its
+support can be joined by pieces of arbitrarily small mass.
+
+\item Take three spaces and a probability on their product with
+square integrable density and nonatomic marginals
+$\mu_1,\mu_2,\mu_3$. Which conditions on it ensure that its support
+contains the triples $(x,\Phi_2x,\Phi_3x)$, for almost every $x$,
+with measure preserving bijections $\Phi_2,\Phi_3$ from the first
+space onto the others? Theorem~\ref{thm:main} covers all but an
+arbitrarily small part. The walks of Lemma~\ref{lem:augment} are a
+notion for graphs: when a triple is removed from a matching, two
+further vertices have to be covered again.
+\end{enumerate}
+
+\section*{Funding}
+The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination. The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25) and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Data availability}
+The proofs are analytic. The program \texttt{check.py} is written in Python~3 with the standard library only, and it runs in a few seconds. It is at \url{https://github.com/yspennstate/compact-matchings-from-fractional-matchings}.
+It tests the construction of Lemma~\ref{lem:refine} on a finite example with $k=2$, two edge classes, $\tau=\frac13$ and $4n$ vertex cells of equal measure, for $n=1$ and $n=2$.
+For each of the $54^n$ assignments of labels to the cells it computes the reweighted incidence densities, the error $\xi$, the corrected edge weights and the deficit, in exact rational arithmetic.
+It checks that the mass removed by the correction is at most the overload, that the overload is at most $\xi$, and that the deficit is at most $3\xi=(k+1)\xi$.
+It also confirms that the expected total mass of the reweighted edges is $41/64$ and that the expectation of $\int_V(r-\sum_iB_i)^2\,db$ is $201/128$ for $n=1$ and $853/1024$ for $n=2$.
+The two cases have 2970 label assignments in all.
+These checks do not test Theorem~\ref{thm:main}, \ref{thm:full} or~\ref{thm:one}. The Math Brain atlas of the author's public work is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The question treated here goes back to Gurel-Gurevich and Peled \cite{GP}, and the examples and approximation theorems it is compared with are in \cite{Kun,BPS,BKS}.
+OpenAI Codex (GPT-6.3 Astra) agents reconstructed the arguments from earlier mathematical notes, checked the hypotheses, drafted the manuscript and wrote the program \texttt{check.py}. The author directed this work.
+A Claude Sonnet 5.5 (Anthropic) session, a generative AI system which had not written the text, read the paper as first non-author reader. It re-derived every proof step by hand, reproduced the output of \texttt{check.py}, and compared the statements quoted from \cite{GP,Kun,BPS,BKS} with the papers.
+A further Claude Sonnet 5.5 session, which had not written the text, proved Theorem~\ref{thm:main} and each lemma again on its own before reading the proofs, compared its proofs with the paper line by line, ran \texttt{check.py} and its own exact finite checks, and opened the sources \cite{GP,Kun,BPS,BKS} to confirm each quoted statement, theorem number and reference. It found no gap in the proofs.
+Another Claude Sonnet 5.5 session prepared this version for posting: it applied the reader's corrections to the text and did not re-derive the proofs.
+A Claude Sonnet 5.6 (Anthropic) session added the open problem after these reads.
+A further Claude Sonnet 5.6 session then read the whole paper and made small corrections to the wording.
+After that, another Claude Sonnet 5.6 session stated and proved Theorem~\ref{thm:full}, Corollary~\ref{cor:square}, Theorem~\ref{thm:one} and the lemmas of Section~\ref{sec:full}.
+They answer that open problem for expanding couplings and for square integrable densities.
+The same session read the cited statements of \cite{LN} and \cite{Kun}, replaced the open problem by two others, and revised the abstract and the introduction.
+A further Claude Sonnet 5.6 session read these statements and proofs, and stated and proved Corollary~\ref{cor:map}.
+Another Claude Sonnet 5.6 session re-derived that corollary.
+No person has read these statements or their proofs.
+No mathematician has checked the proofs, and no proof assistant was used.
+The author set the research direction and takes full responsibility for the content.
+
+\enlargethispage{4\baselineskip}
+\begin{thebibliography}{9}
+
+\bibitem{BPS}
+M.~Beiglb\"ock, G.~Pammer and S.~Schrott,
+\emph{Denseness of biadapted Monge mappings},
+Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{61} (2025), no.~1, 329--349,
+\href{https://doi.org/10.1214/23-AIHP1431}{doi:10.1214/23-AIHP1431},
+\href{https://arxiv.org/abs/2210.15554v3}
+{arXiv:2210.15554v3}.
+
+\bibitem{BKS}
+M.~Bowen, G.~Kun and M.~Sabok,
+\emph{Perfect matchings in hyperfinite graphings},
+preprint, 2022,
+\href{https://arxiv.org/abs/2106.01988v2}
+{arXiv:2106.01988v2}.
+
+\bibitem{GP}
+O.~Gurel-Gurevich and R.~Peled,
+\emph{Poisson thickening},
+Israel J. Math. \textbf{196} (2013), no.~1, 215--234,
+\href{https://doi.org/10.1007/s11856-012-0181-2}{doi:10.1007/s11856-012-0181-2},
+\href{https://arxiv.org/abs/0911.5377v3}
+{arXiv:0911.5377v3}.
+
+\bibitem{Kun}
+\raggedright
+G.~Kun,
+\emph{The measurable Hall theorem fails for treeings},
+preprint, 2024,
+\href{https://arxiv.org/abs/2106.02013v3}
+{arXiv:2106.02013v3}.
+
+\bibitem{LN}
+R.~Lyons and F.~Nazarov,
+\emph{Perfect matchings as IID factors on non-amenable groups},
+European J. Combin. \textbf{32} (2011), no.~7, 1115--1125,
+\href{https://arxiv.org/abs/0911.0092v3}
+{arXiv:0911.0092v3}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.33}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.52\linewidth}cr@{}}
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$V,d$ & Vertex space and its metric & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:space]{\pageref*{def:space}}\\
+$b,k$ & Budget measure on $V$ and number of vertices per edge & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:budget]{\pageref*{def:budget}}\\
+$Z,d_H$ & Edge space and its Hausdorff metric & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:edges]{\pageref*{def:edges}}\\
+$H,W(H)$ & Edge family and the union of its vertices & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:union]{\pageref*{def:union}}\\
+$\mu|_A,\operatorname{supp}\mu$ & Restriction to $A$ and closed support of a measure & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:restriction]{\pageref*{def:restriction}}\\
+$Q,I_Q$ & Edge measure and its incidence measure & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:incidence]{\pageref*{def:incidence}}\\
+$a_Q$ & Vertex measure of $Q$ & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:vertex]{\pageref*{def:vertex}}\\
+$\delta_u$ & Unit point mass at $u$ & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:unitmass]{\pageref*{def:unitmass}}\\
+$L$ & Compact matching measure & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:matching]{\pageref*{def:matching}}\\
+$K_v^Q$ & Conditional edge probability at vertex $v$ & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:diffuse]{\pageref*{def:diffuse}}\\
+$\nu_v^Q$ & Conditional expected counting measure of the other vertices & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:others]{\pageref*{def:others}}\\
+$P,E_1,\ldots,E_m$ & Given fractional matching and the parts of the edge partition & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:targets]{\pageref*{def:targets}}\\
+$t_1,\ldots,t_m$ & Admissible target masses for the partition classes & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:masses]{\pageref*{def:masses}}\\
+$L_n$ & Approximating compact matching measures & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:approximants]{\pageref*{def:approximants}}\\
+$s$ & Uniform lower bound on distances between distinct vertices of an edge & \hyperref[sec:prelim]{\ref*{sec:prelim}} & \hyperref[def:separation]{\pageref*{def:separation}}\\
+$z=\{v_1,\ldots,v_k\}$ & An edge and a listing of its vertices & \hyperref[sec:prelim]{\ref*{sec:prelim}} & \hyperref[def:listing]{\pageref*{def:listing}}\\
+$w,wQ$ & Nonnegative edge weight and the weighted measure & \hyperref[sec:prelim]{\ref*{sec:prelim}} & \hyperref[def:weight]{\pageref*{def:weight}}\\
+$p(v)$ & Conditional mean of the edge weight at $v$ & \hyperref[sec:prelim]{\ref*{sec:prelim}} & \hyperref[def:average]{\pageref*{def:average}}\\
+$\Delta_V$ & Diagonal of $V\times V$ & \hyperref[sec:prelim]{\ref*{sec:prelim}} & \hyperref[def:diagonal]{\pageref*{def:diagonal}}\\
+$A(Q),e(Q)$ & Support of $Q$ and its deficit on the covered set & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:refinement]{\pageref*{def:refinement}}\\
+$Z_1,\ldots,Z_N$ & Borel partition classes of the support of $Q$ & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:partition]{\pageref*{def:partition}}\\
+$\eta,Q^+$ & Refinement tolerance and the resulting fractional matching & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:tolerance]{\pageref*{def:tolerance}}\\
+$H_i$ & Compact edge families with pairwise disjoint vertex unions & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:pieces]{\pageref*{def:pieces}}\\
+$Q_i,h_i$ & Restriction of $Q$ to class $i$ and its incidence density relative to $b$ & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:labels]{\pageref*{def:labels}}\\
+$\tau,d_i$ & Positive cutoff and the denominator obtained by truncating $h_i$ from below & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:cutoff]{\pageref*{def:cutoff}}\\
+$\delta$ & Upper bound on the diameter of each vertex cell & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:mesh]{\pageref*{def:mesh}}\\
+$B_i,U$ & Indicator of label $i$ and the set of active vertices & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:active]{\pageref*{def:active}}\\
+$R_i,R$ & Random reweighted class measures and their sum & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:random]{\pageref*{def:random}}\\
+$r_i,r$ & Random incidence densities for each class and their sum & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:densities]{\pageref*{def:densities}}\\
+$\xi$ & Sum of the integrated absolute incidence errors & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:error]{\pageref*{def:error}}\\
+$K_v^i$ & Conditional edge probability for the restricted measure $Q_i$ & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:classkernel]{\pageref*{def:classkernel}}\\
+$T_i(v)$ & Conditional factor in the random incidence density & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:conditional]{\pageref*{def:conditional}}\\
+$m_i(v)$ & Expected value of $T_i(v)$ & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:mean]{\pageref*{def:mean}}\\
+$c(v),w(z)$ & Vertex and edge factors for the incidence correction & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:correction]{\pageref*{def:correction}}\\
+$S$ & Corrected edge measure & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:corrected]{\pageref*{def:corrected}}\\
+$x_+$ & Positive part of $x$ & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:positive]{\pageref*{def:positive}}\\
+$\|\mu\|_{\rm TV}$ & Full variation of a signed measure on $V$ & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:variation]{\pageref*{def:variation}}\\
+$G_i$ & Edges in class $i$ whose vertices all receive label $i$ & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:goodedges]{\pageref*{def:goodedges}}\\
+$\rho$ & Upper bound on the mass lost in the compact restriction & \hyperref[sec:refine]{\ref*{sec:refine}} & \hyperref[def:compactloss]{\pageref*{def:compactloss}}\\
+$J$ & Indices of the positive target masses & \hyperref[sec:limit]{\ref*{sec:limit}} & \hyperref[def:indices]{\pageref*{def:indices}}\\
+$C_j$ & Compact subset of the target class $E_j$ in the support of $P$ & \hyperref[sec:limit]{\ref*{sec:limit}} & \hyperref[def:cores]{\pageref*{def:cores}}\\
+$C,Q_0$ & Union of the chosen compact sets and the initial restricted measure & \hyperref[sec:limit]{\ref*{sec:limit}} & \hyperref[def:initial]{\pageref*{def:initial}}\\
+$Q_n,A_n$ & Fractional matching after step $n$ and its support & \hyperref[sec:limit]{\ref*{sec:limit}} & \hyperref[def:iteration]{\pageref*{def:iteration}}\\
+$W_n$ & Set of vertices covered at step $n$ & \hyperref[sec:limit]{\ref*{sec:limit}} & \hyperref[def:covered]{\pageref*{def:covered}}\\
+$q_{n,j}$ & Mass assigned to $C_j$ at step $n$ & \hyperref[sec:limit]{\ref*{sec:limit}} & \hyperref[def:classmass]{\pageref*{def:classmass}}\\
+$u_j$ & Intermediate mass chosen for class $j$ & \hyperref[sec:limit]{\ref*{sec:limit}} & \hyperref[def:intermediate]{\pageref*{def:intermediate}}\\
+$\widehat Q$ & Measure rescaled to the intermediate class masses & \hyperref[sec:limit]{\ref*{sec:limit}} & \hyperref[def:scaled]{\pageref*{def:scaled}}\\
+$W$ & Vertex union of the support of the limiting measure $L$ & \hyperref[sec:limit]{\ref*{sec:limit}} & \hyperref[def:limitunion]{\pageref*{def:limitunion}}\\
+$\omega_f(a)$ & Modulus of continuity of $f$ at distance $a$ & \hyperref[sec:limit]{\ref*{sec:limit}} & \hyperref[def:modulus]{\pageref*{def:modulus}}\\
+$X,Y,\mu,\lambda$ & Compact metric spaces and their respective probability measures & \hyperref[sec:examples]{\ref*{sec:examples}} & \hyperref[def:spaces]{\pageref*{def:spaces}}\\
+$\pi$ & Coupling of $\mu$ and $\lambda$ & \hyperref[sec:examples]{\ref*{sec:examples}} & \hyperref[def:coupling]{\pageref*{def:coupling}}\\
+$D_n,F_n,T_n$ & Compact domain, compact range and the homeomorphism between them & \hyperref[sec:examples]{\ref*{sec:examples}} & \hyperref[def:maps]{\pageref*{def:maps}}\\
+$X,\mu$ & Binary sequence space and fair product measure in the product example & \hyperref[sec:examples]{\ref*{sec:examples}} & \hyperref[def:productspace]{\pageref*{def:productspace}}\\
+$T_n$ & Homeomorphism interchanging the first two blocks of $n$ coordinates & \hyperref[sec:examples]{\ref*{sec:examples}} & \hyperref[def:swap]{\pageref*{def:swap}}\\
+$X,\mu$ & Binary sequence space and fair product measure in the atomic partner example & \hyperref[sec:examples]{\ref*{sec:examples}} & \hyperref[def:binaryspace]{\pageref*{def:binaryspace}}\\
+$p(x)$ & Projection onto the even coordinates of $x$ & \hyperref[sec:examples]{\ref*{sec:examples}} & \hyperref[def:even]{\pageref*{def:even}}\\
+$A,B,C$ & Three disjoint copies of the binary sequence space & \hyperref[sec:examples]{\ref*{sec:examples}} & \hyperref[def:copies]{\pageref*{def:copies}}\\
+$z(x,y)$ & Three-vertex edge determined by $x$ and $y$ & \hyperref[sec:examples]{\ref*{sec:examples}} & \hyperref[def:triple]{\pageref*{def:triple}}\\
+$E$ & Indices of the vertices covered in copy $A$ & \hyperref[sec:examples]{\ref*{sec:examples}} & \hyperref[def:projection]{\pageref*{def:projection}}\\
+$\gamma$ & Surplus of an expanding coupling & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:expanding]{\pageref*{def:expanding}}\\
+$\Gamma,\Phi_n$ & Borel set of full $\pi$-measure and bijections inside it & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[def:expanding]{\pageref*{def:expanding}}\\
+$\pi_x,\pi^y$ & Conditional laws of the coupling & \hyperref[sec:full]{\ref*{sec:full}} & \hyperref[def:partial]{\pageref*{def:partial}}\\
+$\varphi,A,B$ & Partial matching with its domain and image & \hyperref[sec:full]{\ref*{sec:full}} & \hyperref[def:partial]{\pageref*{def:partial}}\\
+$\varepsilon$ & Defect of a partial matching & \hyperref[sec:full]{\ref*{sec:full}} & \hyperref[def:defect]{\pageref*{def:defect}}\\
+$\alpha_j,\beta_j$ & Measures of the positions of the alternating walk & \hyperref[sec:full]{\ref*{sec:full}} & \hyperref[def:walk]{\pageref*{def:walk}}\\
+$\Pi_\ell$ & Measure of the augmenting walks with $\ell$ matched pairs & \hyperref[sec:full]{\ref*{sec:full}} & \hyperref[def:paths]{\pageref*{def:paths}}\\
+$N$ & Bound on the length of augmenting walks & \hyperref[sec:full]{\ref*{sec:full}} & \hyperref[def:saturated]{\pageref*{def:saturated}}\\
+$O,\psi_i,\psi$ & Data of disjoint augmenting paths & \hyperref[sec:full]{\ref*{sec:full}} & \hyperref[def:data]{\pageref*{def:data}}\\
+$\bar\mu(\chi)$ & Largest measure available for one enlargement & \hyperref[sec:full]{\ref*{sec:full}} & \hyperref[def:sup]{\pageref*{def:sup}}\\
+$\Lambda,\theta_N$ & Bound on the length of walks and on the defect & \hyperref[sec:full]{\ref*{sec:full}} & \hyperref[def:length]{\pageref*{def:length}}\\
+$X_k,Y_k,s_k$ & Sets reached by the walk and the measure of $X_k$ & \hyperref[sec:full]{\ref*{sec:full}} & \hyperref[def:layers]{\pageref*{def:layers}}\\
+$\mathsf M,\sigma$ & Markov operator of a part of $\pi$ and its norm on mean zero functions & \hyperref[sec:full]{\ref*{sec:full}} & \hyperref[def:gap]{\pageref*{def:gap}}\\
+\end{longtable}
+\endgroup
+\end{document}
